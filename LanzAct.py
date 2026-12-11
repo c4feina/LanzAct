@@ -155,12 +155,12 @@ def main():
         list_projects(config)
         return
 
-    if not args.project:
+    if not args.proyecto:
         parser.print_help()
         print(f"\nAvailable projects: {', '.join(config.keys())}")
         return
 
-    launch_project(args.project, config)
+    launch_project(args.proyecto, config)
 
 
 if __name__ == "__main__":

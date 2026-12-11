@@ -1,18 +1,31 @@
-## LanzAct 
-Herramienta para abrir el editor, la terminal y el navegador de un proyecto con atajos del teclado. 
-(Se puede configurar para lo que quieran)
+# LanzAct
 
-# Requisitos
-Python 3.7+
-Sin dependencias externas
+Launcher para abrir de una sola vez el editor, la terminal y el navegador de un proyecto. Lo hice porque estaba abriendo siempre las mismas aplicaciones al empezar a trabajar.
 
-# Configuracion
-La primera vez que se ejecuta, se crea el archivo de configuracion
-Cada proyecto es un objeto JSON con claves opcionales
-editor: cualquier comando de shell, se ejecuta tal cual
-terminal: ruta de directorio, abre el emulador de terminal ahi
-browser: una URL o una lista de URLs
+## Uso
 
-Todas las claves son opcionales. 
-Un proyecto puede tener solo terminal, solo navegador, etc.
-(Supongo que van a saber instalarlo si lo necesitan y tambien modificar a su gusto las cosas, es mas que nada para subir un repo xd)
+Python 3.7 o superior, sin dependencias externas.
+
+```bash
+python LanzAct.py --list
+```
+
+La primera ejecución crea `~/.config/proyecto_lanzact/proyecto.json`. Editá ese archivo con tus proyectos y rutas. Por ejemplo:
+
+```json
+{
+  "web": {
+    "editor": "code ~/web",
+    "terminal": "~/web",
+    "browser": ["http://localhost:3000"]
+  }
+}
+```
+
+```bash
+python LanzAct.py web
+python LanzAct.py --list
+python LanzAct.py --config
+```
+
+Cada clave es opcional. El launcher usa el editor y emulador de terminal disponibles en el sistema; algunos comandos dependen de tu configuración. Usá solo comandos que conozcas.
